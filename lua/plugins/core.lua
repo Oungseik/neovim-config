@@ -31,6 +31,10 @@ return {
 					"go",
 					"prisma",
 					"php",
+					"json",
+					"jsonc",
+					"jsonl",
+					"sql",
 				},
 				callback = function()
 					vim.treesitter.start()
