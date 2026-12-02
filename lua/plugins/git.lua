@@ -27,20 +27,17 @@ return {
 		},
 	},
 	{
-		"sindrets/diffview.nvim",
+		"esmuellert/codediff.nvim",
+		version = "^4",
+		cmd = "CodeDiff",
 		opts = {
-			view = {
-				default = { layout = "diff2_horizontal" },
-				merge_tool = { layout = "diff1_plain" },
-			},
-			file_panel = {
-				listing_style = "list",
-				win_config = { position = "left", width = 30 },
+			explorer = { width = 32, view_mode = "list" },
+			keymaps = {
+				conflict = { accept_both = { "<leader>cb", "<leader>ca" } },
 			},
 		},
 		keys = {
-			{ "<leader>gd", ":DiffviewClose<cr>", desc = "Diff Close", silent = true },
-			{ "<leader>gD", ":DiffviewOpen<cr>", desc = "Diff Open", silent = true },
+			{ "<leader>gd", "<cmd>CodeDiff<cr>", desc = "Open CodeDiff" },
 		},
 	},
 	{
@@ -69,8 +66,9 @@ return {
 		"NeogitOrg/neogit",
 		dependencies = {
 			"nvim-lua/plenary.nvim",
-			"sindrets/diffview.nvim",
+			"esmuellert/codediff.nvim",
 		},
+		opts = { diff_viewer = "codediff" },
 		keys = {
 			{ "<leader>gg", ":Neogit<cr>", desc = "Neogit", silent = true },
 		},

@@ -10,7 +10,7 @@ This configuration transforms Neovim into a full-featured IDE with:
 - **Intelligent completion** with blink.cmp (Rust-based engine)
 - **Powerful debugging** with nvim-dap and custom adapters
 - **AI assistance** with CodeCompanion and OpenCode
-- **Git workflow** integration (gitsigns, neogit, diffview)
+- **Git workflow** integration (Gitsigns, Neogit, CodeDiff)
 - **File navigation** with snacks.nvim picker
 - **Image viewing** with snacks.nvim for directly opened PNG, JPG, WebP, and other supported formats
 
@@ -104,12 +104,12 @@ moves to another window, including when opening a directory from Neogit.
 
 #### Git
 - `<leader>gg` - Open Neogit
-- `<leader>gD` - Open side-by-side diff (file list on the left; conflicts use one editable pane)
-- `<leader>gd` - Close Diffview
+- `<leader>gD` - Open CodeDiff with side-by-side changes and the file list on the left
+- `<leader>gd` - Close the current CodeDiff view (also `q`)
 - `<leader>gI` - Open single-pane unified diff of unstaged changes; `:q` closes it
-- Inside Diffview: `<leader>b` toggles the file list; `g<C-x>` cycles layouts
-- Inside Diffview conflicts: `<leader>co` accepts current, `<leader>ct` accepts incoming,
-  `<leader>ca` accepts both; `[x` / `]x` jump between conflicts. Save with `<leader>w`.
+- In CodeDiff, `<leader>b` toggles the file list and `g<C-x>` switches between side-by-side and inline diffs
+- In CodeDiff conflicts, `<leader>co` accepts current, `<leader>ct` accepts incoming,
+  `<leader>ca` accepts both. Use `[x` / `]x` to jump between conflicts. Save with `<leader>w`.
 - In ordinary conflict buffers: `co` accepts current, `ct` accepts incoming, `cb` accepts both
 
 #### Debugging
@@ -163,17 +163,18 @@ modified files before asking the agent to read them from disk.
 #### AI Completion
 
 [Minuet](https://github.com/milanglacier/minuet-ai.nvim) provides AI completions
-as ghost text alongside blink.cmp. Codestral FIM is the default; set
-`MISTRAL_API_KEY` in your shell before launching Neovim. To also use
+as ghost text alongside blink.cmp. The default model is `deepseek-flash` through
+[DeepSeek's fill-in-the-middle API](https://api-docs.deepseek.com/guides/fim_completion/).
+Set `DEEPSEEK_API_KEY` in your shell before launching Neovim. To also use
 [Granite 4.2 8B through OpenRouter](https://openrouter.ai/ibm-granite/granite-4.2-8b),
 set `OPENROUTER_API_KEY` before launching Neovim, then select a configured model:
 
 - `:Minuet change_preset granite` - Use Granite through OpenRouter's chat API,
   with reasoning disabled for faster completions
-- `:Minuet change_preset codestral` - Use Codestral through Mistral's FIM API
+- `:Minuet change_preset deepseek` - Use DeepSeek Flash for fill-in-the-middle completion
 
 Use Tab after `:Minuet change_preset ` to complete preset names. Selection lasts
-for the current session; restarting Neovim restores Codestral. The built-in
+for the current session. Restarting Neovim restores DeepSeek Flash. The built-in
 `:Minuet change_model` picker uses Minuet's model catalog, which may omit newer
 models; use the presets above to switch between these configured models.
 
@@ -188,8 +189,8 @@ Insert mode uses these Minuet bindings (`M` is Meta, usually Alt):
   when none is visible
 - `<M-e>` (Alt+e) - Dismiss the suggestion
 
-Minuet asks for one suggestion per request. Codestral makes one API request;
-Granite may occasionally return multiple suggestions. Dismiss a suggestion
+Minuet asks for one suggestion per request. Granite may occasionally return
+multiple suggestions. Dismiss a suggestion
 before requesting a different one. AI requests are
 manual only, including after the first request. Typing, pausing, and moving the
 cursor do not request new AI completions. Holding Alt alone cannot trigger a
@@ -205,12 +206,8 @@ visible while the menu is open.
 Minuet sends the current buffer's surrounding text to the selected provider,
 including nearby comments, but does not include LSP symbols or other files.
 For future project-aware completion, evaluate [VectorCode](https://github.com/Davidyz/VectorCode)
-and Minuet's [retrieval recipes](https://github.com/milanglacier/minuet-ai.nvim/blob/main/recipes.md#integration-with-vectorcode);
-the FIM template must match the selected model. Another model to compare is
-[DeepSeek FIM](https://api-docs.deepseek.com/guides/fim_completion/), using
-`deepseek-flash` with Minuet's `openai_fim_compatible` provider, the
-`https://api.deepseek.com/beta/completions` endpoint, and `DEEPSEEK_API_KEY`.
-Neither integration is configured yet.
+and Minuet's [retrieval recipes](https://github.com/milanglacier/minuet-ai.nvim/blob/main/recipes.md#integration-with-vectorcode).
+The FIM template must match the selected model.
 
 #### Markdown
 - `<M-x>` (Alt+x) - Add an unchecked checkbox to a list item, or toggle an existing

@@ -36,12 +36,12 @@ return {
 		},
 	},
 	opts = {
-		provider = "codestral",
+		provider = "openai_fim_compatible",
 		n_completions = 1,
 		context_window = 32000, -- Characters, not tokens.
 		request_timeout = 30,
 		presets = {
-			codestral = { provider = "codestral" },
+			deepseek = { provider = "openai_fim_compatible" },
 			granite = { provider = "openai_compatible" },
 		},
 		virtualtext = {
@@ -67,11 +67,10 @@ return {
 					reasoning = { enabled = false },
 				},
 			},
-			codestral = {
-				model = "codestral-latest",
-				api_key = "MISTRAL_API_KEY",
-				end_point = "https://api.mistral.ai/v1/fim/completions",
-				stream = false,
+			openai_fim_compatible = {
+				model = "deepseek-flash",
+				api_key = "DEEPSEEK_API_KEY",
+				end_point = "https://api.deepseek.com/beta/completions",
 				optional = {
 					max_tokens = 256,
 					temperature = 0.2,
