@@ -24,6 +24,12 @@ return {
 				},
 			}
 
+			vim.lsp.config.tsrs = {
+				cmd = { "tsrs", "--lsp", "-stdio" },
+				filetypes = { "typescript", "typescriptreact", "javascript", "javascriptreact" },
+				root_markers = { "tsconfig.json", "jsconfig.json", "package.json", ".git" },
+			}
+
 			vim.lsp.config.intelephense = {
 				settings = {
 					intelephense = {
@@ -63,7 +69,7 @@ return {
 				"lua_ls",
 				"svelte",
 				"cssls",
-				"tsc",
+				"tsrs",
 				"oxlint",
 				"prismals",
 				"jsonls",

@@ -70,7 +70,7 @@ nvim
 | Lua | lua_ls | stylua | - | - |
 | Rust | rust-analyzer | rustfmt | rust-gdb | native |
 | Go | gopls | gofmt | delve | gotestsum |
-| TypeScript/JavaScript | tsgo/ts_ls | biome/prettier | pwa-node | vitest |
+| TypeScript/JavaScript | tsrs | biome/prettier | pwa-node | vitest |
 | Svelte | svelte | prettier/biome | pwa-node | - |
 | Python | ruff | ruff_format | - | - |
 | PHP | intelephense | php_cs_fixer | custom | - |
