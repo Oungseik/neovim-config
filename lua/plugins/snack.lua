@@ -28,6 +28,12 @@ return {
 			enabled = true,
 			win = { input = { keys = { ["<C-o>"] = { "<C-o>", { "pick_win", "jump" }, mode = { "n", "i" } } } } },
 			sources = {
+				projects = {
+					on_show = function(picker)
+						-- Hide Snacks' Git root marker in the project list.
+						vim.fn.matchadd("Conceal", [[^\s*\zs⋮]], 10, -1, { window = picker.list.win.win })
+					end,
+				},
 				explorer = {
 					auto_close = true,
 					layout = { preset = "vertical", layout = { position = "float" } },
