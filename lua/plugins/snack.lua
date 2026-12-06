@@ -8,7 +8,17 @@ return {
 		-- or leave it empty to use the default settings
 		-- refer to the configuration section below
 		bigfile = { enabled = true },
-		dashboard = { enabled = true },
+		dashboard = {
+			enabled = true,
+			config = function(opts)
+				table.insert(opts.preset.keys, 1, {
+					icon = " ",
+					key = "p",
+					desc = "Projects",
+					action = ":lua Snacks.picker.projects()",
+				})
+			end,
+		},
 		explorer = { enabled = true },
 		indent = { enabled = false },
 		image = { enabled = true },
