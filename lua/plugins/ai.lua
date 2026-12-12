@@ -12,12 +12,26 @@ return {
 		},
 		dependencies = { "nvim-lua/plenary.nvim", "nvim-treesitter/nvim-treesitter" },
 		opts = {
+			adapters = {
+				http = {
+					qwen_makora = function()
+						return require("codecompanion.adapters").extend("openrouter", {
+							schema = {
+								model = { default = "qwen/qwen4-35b-a3b" },
+								provider = { default = { only = { "makora/fp4" } } },
+								-- Apply low effort even before OpenRouter's model list loads.
+								["reasoning.effort"] = { default = "low", enabled = true },
+							},
+						})
+					end,
+				},
+			},
 			prompt_library = {
 				["Edit selection"] = {
 					interaction = "inline",
 					opts = {
 						alias = "edit",
-						adapter = { name = "openrouter", model = "mistralai/mistral-small-2603" },
+						adapter = { name = "qwen_makora" },
 						modes = { "v" },
 						placement = "replace",
 						user_prompt = true,
@@ -32,6 +46,7 @@ return {
 				},
 			},
 			display = {
+				diff = { enabled = false },
 				chat = {
 					start_in_insert_mode = true,
 					window = { layout = "vertical", position = "right", width = 0.5 },

@@ -154,8 +154,10 @@ so the agent can inspect the relevant files and dependencies.
 - `<leader>ah` - Pick an existing OpenCode session, then open its chat; cancelling creates no session
 - `<leader>as` in visual mode - Add the selection to the current chat
 - `<leader>ae` in visual mode - Type an instruction to rewrite the selection in place.
-  Set `OPENROUTER_API_KEY` before launching Neovim to use [Mistral Small 4 through OpenRouter](https://openrouter.ai/mistralai/mistral-small-2603).
-  Review the diff, then press `g2` to accept or `g3` to reject.
+  Set `OPENROUTER_API_KEY` before launching Neovim. Inline edits use
+  [Qwen4 35B A3B through OpenRouter](https://openrouter.ai/qwen/qwen4-35b-a3b)
+  with low reasoning effort. Requests go only to Makora.
+  Edits apply immediately without a preview. Press `u` in normal mode to undo.
 - `<C-s>` in the chat - Send your question
 - `ga` in the chat's normal mode - Select the OpenCode adapter and change the model
 - `gh` in a new chat's normal mode, before sending a message - Resume an OpenCode session
