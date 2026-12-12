@@ -58,6 +58,7 @@ return {
 				go = { "gofmt" },
 				nix = { "nixfmt" },
 				hurl = { "hurlfmt" },
+				markdown = { "oxfmt" },
 
 				html = { "oxfmt", "biome", "prettier", stop_after_first = true },
 				htmldjango = { "askama_fmt", stop_after_first = true },
