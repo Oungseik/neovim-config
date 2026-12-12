@@ -4,7 +4,7 @@ return {
 		version = "*",
 		cmd = { "CodeCompanion", "CodeCompanionChat" },
 		keys = {
-			{ "<leader>a", "<Nop>", desc = "AI", mode = { "i", "v", "n" } },
+			{ "<leader>a", "<Nop>", desc = "AI", mode = { "v", "n" } },
 			{ "<leader>at", "<cmd>CodeCompanionChat Toggle<cr>", desc = "Toggle AI chat" },
 			{ "<leader>an", "<cmd>CodeCompanionChat<cr>", desc = "New AI chat" },
 			{ "<leader>as", "<cmd>CodeCompanionChat Add<cr>", desc = "Ask about selection", mode = "x" },
