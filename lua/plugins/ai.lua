@@ -17,7 +17,7 @@ return {
 					interaction = "inline",
 					opts = {
 						alias = "edit",
-						adapter = { name = "mistral" },
+						adapter = { name = "openrouter", model = "mistralai/mistral-small-2603" },
 						modes = { "v" },
 						placement = "replace",
 						user_prompt = true,
