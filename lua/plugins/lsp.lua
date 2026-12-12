@@ -26,9 +26,26 @@ return {
 
 			vim.lsp.config.tsrs = {
 				cmd = { "tsrs", "--lsp", "-stdio" },
-				filetypes = { "typescript", "typescriptreact", "javascript", "javascriptreact" },
+				filetypes = { "typescript", "typescriptreact", "javascript", "javascriptreact", "svelte" },
 				root_markers = { "tsconfig.json", "jsconfig.json", "package.json", ".git" },
+				before_init = function(params, config)
+					local root = config.root_dir
+					if not root then
+						return
+					end
+					local mapper = root and vim.fs.root(root, "node_modules/@sveltejs/ts-content-mapper")
+					-- Content mappers run project code. Ask for trust once per workspace.
+					if mapper and vim.secure.read(root) then
+						params.initializationOptions = { runExternalCode = true }
+					end
+				end,
 			}
+
+			vim.lsp.config("svelte", {
+				init_options = {
+					tsGoContentMapperOptions = { enable = true },
+				},
+			})
 
 			vim.lsp.config.intelephense = {
 				settings = {
