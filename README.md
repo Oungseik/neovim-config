@@ -91,7 +91,7 @@ The file explorer opens as a float and closes when a file is selected or focus
 moves to another window, including when opening a directory from Neogit.
 
 #### Editing
-- `<leader>y` - Copy a file reference relative to the current working directory. Normal mode copies `path/to/file:10`. Visual mode copies the selected lines, e.g. `path/to/file:10-15`.
+- `<C-y>` - Copy a file reference relative to the current working directory. Normal mode copies `path/to/file:10`. Visual mode copies the selected lines, e.g. `path/to/file:10-15`.
 - `<leader>/` - Toggle line comments in normal or visual mode (native Neovim)
 - `<leader>c` - Close buffer while preserving window layout (Snacks)
 - `<M-3>` - Toggle floating terminal in normal, insert, or terminal mode (Snacks)

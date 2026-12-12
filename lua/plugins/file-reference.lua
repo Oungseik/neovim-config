@@ -3,7 +3,7 @@ return {
 	virtual = true,
 	keys = {
 		{
-			"<leader>y",
+			"<C-y>",
 			function()
 				require("file_reference").copy()
 			end,
