@@ -9,15 +9,16 @@ This configuration transforms Neovim into a full-featured IDE with:
 - **LSP support** for 15+ languages (Rust, Go, TypeScript, Python, PHP, etc.)
 - **Intelligent completion** with blink.cmp (Rust-based engine)
 - **Powerful debugging** with nvim-dap and custom adapters
-- **AI assistance** with CodeCompanion and OpenCode
+- **AI assistance** with Avante and OpenRouter
 - **Git workflow** integration (Gitsigns, Neogit, CodeDiff)
 - **File navigation** with snacks.nvim picker
 - **Image viewing** with snacks.nvim for directly opened PNG, JPG, WebP, and other supported formats
 
 ## Requirements
 
-- Neovim 0.10+ (uses modern LSP features)
+- Neovim 0.12+ (required by Avante)
 - Git
+- Make, a C/C++ compiler, Perl and Rust with Cargo to build Avante's native libraries
 - A [Nerd Font](https://www.nerdfonts.com/) for icons
 - For image viewing: a Kitty graphics protocol-compatible terminal such as Kitty or Ghostty; ImageMagick for formats other than PNG. Use `:checkhealth snacks` to diagnose rendering issues.
 
@@ -143,27 +144,34 @@ closing the debugger panes.
 
 #### AI Assistant
 
-[CodeCompanion](https://github.com/olimorris/codecompanion.nvim) opens OpenCode
-through its built-in ACP adapter in a Neovim chat. Install OpenCode and connect
-the model provider you want to use; CodeCompanion uses OpenCode's existing
-account, model, agent, and permission settings. Open Neovim from the project root
-so the agent can inspect the relevant files and dependencies.
+[Avante](https://github.com/avante-corp/avante.nvim) defaults to **GPT-6.3 Astra**
+for chat through your ChatGPT subscription. Run `:Avante chatgpt login` once
+in Neovim, even if you're signed into the Codex CLI. Avante stores its own
+sign-in and uses your plan's Codex allowance. No OpenAI API key is required.
+The first build can take several minutes. Use `:AvanteBuild source=true` to
+rebuild Avante's native libraries.
 
-- `<leader>at` - Toggle the last AI chat
-- `<leader>an` - Start a new AI chat
-- `<leader>ah` - Pick an existing OpenCode session, then open its chat; cancelling creates no session
-- `<leader>as` in visual mode - Add the selection to the current chat
-- `<leader>ae` in visual mode - Type an instruction to rewrite the selection in place.
-  Set `OPENROUTER_API_KEY` before launching Neovim. Inline edits use
-  [Qwen4 35B A3B through OpenRouter](https://openrouter.ai/qwen/qwen4-35b-a3b)
-  with low reasoning effort. Requests go only to Makora.
-  Edits apply immediately without a preview. Press `u` in normal mode to undo.
-- `<C-s>` in the chat - Send your question
-- `ga` in the chat's normal mode - Select the OpenCode adapter and change the model
-- `gh` in a new chat's normal mode, before sending a message - Resume an OpenCode session
+- `<leader>at` toggles the right-hand chat sidebar.
+- `<leader>an` starts a new chat.
+- `<leader>ah` opens Avante's local chat history for this project.
+- `<leader>as` in visual mode asks about the selected lines.
+- `<leader>am` switches chat profiles. Use `chatgpt` (high reasoning, the default)
+  for everyday development or `chatgpt_xhigh` (extra high) for complex debugging,
+  refactoring, and architecture work. Both use your ChatGPT subscription.
+  Switching profiles in the sidebar starts a new chat. Use `<leader>ah` to
+  resume a previous chat with its saved profile.
+- `<leader>aM` selects a model for the active chat profile.
+- `<leader>aS` stops the current request.
+- In the chat, press `<C-s>` in insert mode to send. In normal mode, use `ga`
+  for models and `gh` for history. Type `/` for commands or `@` for mentions.
 
-Chat tool access and approvals follow the defaults and your OpenCode configuration. Save other
-modified files before asking the agent to read them from disk.
+Avante runs its own tools and prompts for approval when a tool needs permission.
+
+**Inline edits** always use [Qwen4 35B A3B through OpenRouter](https://openrouter.ai/qwen/qwen4-35b-a3b)
+with low reasoning effort and Makora FP4 routing. Set `OPENROUTER_API_KEY`
+before launching Neovim. Select lines, press `<leader>ae`, enter an instruction
+and press `<C-s>`. Avante sends the buffer and selected lines to OpenRouter and
+applies the edit in place without a preview. Press `u` in normal mode to undo.
 
 #### AI Completion
 
@@ -238,7 +246,7 @@ The FIM template must match the selected model.
 - [neotest](https://github.com/nvim-neotest/neotest) - Testing
 
 **Productivity:**
-- [CodeCompanion.nvim](https://github.com/olimorris/codecompanion.nvim) and [OpenCode](https://opencode.ai/) - AI assistance
+- [Avante.nvim](https://github.com/avante-corp/avante.nvim) - AI chat and inline editing
 - [hurl.nvim](https://github.com/jellydn/hurl.nvim) - HTTP testing
 
 **Git:**

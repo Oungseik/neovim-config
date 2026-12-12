@@ -3,6 +3,7 @@ return {
 		"saghen/blink.cmp",
 		dependencies = {
 			"saghen/blink.lib",
+			"Kaiser-Yang/blink-cmp-avante",
 			"rafamadriz/friendly-snippets",
 		},
 		-- build = "cargo +nightly build --release",
@@ -58,6 +59,10 @@ return {
 			-- elsewhere in your config, without redefining it, due to `opts_extend`
 			sources = {
 				default = { "lsp", "path", "snippets", "buffer" },
+				per_filetype = { AvanteInput = { "avante", "path", "buffer" } },
+				providers = {
+					avante = { name = "Avante", module = "blink-cmp-avante" },
+				},
 			},
 
 			-- (Default) Rust fuzzy matcher for typo resistance and significantly better performance

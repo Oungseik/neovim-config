@@ -1,71 +1,87 @@
+local chat_model = "gpt-6.3-astra"
+
 return {
-	{
-		"olimorris/codecompanion.nvim",
-		version = "*",
-		cmd = { "CodeCompanion", "CodeCompanionChat" },
-		keys = {
-			{ "<leader>a", "<Nop>", desc = "AI", mode = { "v", "n" } },
-			{ "<leader>at", "<cmd>CodeCompanionChat Toggle<cr>", desc = "Toggle AI chat" },
-			{ "<leader>an", "<cmd>CodeCompanionChat<cr>", desc = "New AI chat" },
-			{ "<leader>as", "<cmd>CodeCompanionChat Add<cr>", desc = "Ask about selection", mode = "x" },
-			{ "<leader>ae", ":CodeCompanion /edit<cr>", desc = "Edit selection with AI", mode = "x" },
-		},
-		dependencies = { "nvim-lua/plenary.nvim", "nvim-treesitter/nvim-treesitter" },
-		opts = {
-			adapters = {
-				http = {
-					qwen_makora = function()
-						return require("codecompanion.adapters").extend("openrouter", {
-							schema = {
-								model = { default = "qwen/qwen4-35b-a3b" },
-								provider = { default = { only = { "makora/fp4" } } },
-								-- Apply low effort even before OpenRouter's model list loads.
-								["reasoning.effort"] = { default = "low", enabled = true },
-							},
-						})
-					end,
-				},
-			},
-			prompt_library = {
-				["Edit selection"] = {
-					interaction = "inline",
-					opts = {
-						alias = "edit",
-						adapter = { name = "qwen_makora" },
-						modes = { "v" },
-						placement = "replace",
-						user_prompt = true,
-					},
-					prompts = {},
-				},
-			},
-			interactions = {
-				chat = {
-					adapter = "opencode",
-					slash_commands = { resume = { keymaps = { modes = { n = "gh" } } } },
-				},
-			},
-			display = {
-				diff = { enabled = false },
-				chat = {
-					start_in_insert_mode = true,
-					window = { layout = "vertical", position = "right", width = 0.5 },
-				},
-			},
-		},
+	"avante-corp/avante.nvim",
+	branch = "main",
+	version = false,
+	event = "VeryLazy",
+	-- A clean Rust build can exceed lazy.nvim's shell command timeout.
+	build = ":AvanteBuild source=true",
+	dependencies = {
+		"MunifTanjim/nui.nvim",
+		{ "ColinKennedy/mega.cmdparse", dependencies = { "ColinKennedy/mega.logging" } },
 	},
-	{
-		dir = vim.fn.stdpath("config"),
-		name = "ai_history",
-		dependencies = { "olimorris/codecompanion.nvim" },
-		keys = {
-			{
-				"<leader>ah",
-				function()
-					require("ai_history").open()
+	keys = {
+		{ "<leader>a", "<Nop>", desc = "AI", mode = { "n", "x" } },
+		{ "<leader>am", "<cmd>AvanteSwitchProvider<cr>", desc = "Switch AI provider" },
+		{ "<leader>aM", "<cmd>AvanteModels<cr>", desc = "Select AI model" },
+		{ "<leader>as", "<Plug>(AvanteAsk)", desc = "Ask about selection", mode = "x" },
+	},
+	opts = {
+		provider = "chatgpt",
+		providers = {
+			chatgpt = {
+				__inherited_from = "openai",
+				auth_type = "subscription",
+				model = chat_model,
+				extra_request_body = { reasoning_effort = "high" },
+				-- The bundled ChatGPT catalog predates Astra 6.3.
+				list_models = function()
+					local models = require("avante.libs.rig_client").chatgpt_models()
+					if not vim.iter(models):any(function(model)
+						return model.id == chat_model
+					end) then
+						table.insert(models, { id = chat_model, name = "chatgpt/" .. chat_model })
+					end
+					return models
 				end,
-				desc = "AI chat history",
+			},
+			chatgpt_xhigh = {
+				__inherited_from = "chatgpt",
+				auth_type = "subscription",
+				model = chat_model,
+				extra_request_body = { reasoning_effort = "xhigh" },
+			},
+			qwen_makora = {
+				__inherited_from = "openrouter",
+				model = "qwen/qwen4-35b-a3b",
+				list_models = {}, -- Keep Makora routing specific to this model.
+				extra_request_body = {
+					provider = { only = { "makora/fp4" } },
+					reasoning = { effort = "low" },
+				},
 			},
 		},
+		behaviour = {
+			auto_approve_tool_permissions = false,
+			auto_suggestions = false, -- Minuet handles insert-mode completions.
+		},
+		selection = { hint_display = "none" },
+		selector = { provider = "snacks" },
+		windows = { position = "right", width = 50 },
 	},
+	config = function(_, opts)
+		-- An empty option merges with the defaults. Clear them before Avante restores saved providers.
+		require("avante.config")._defaults.acp_providers = {}
+		require("avante").setup(opts)
+
+		-- AvanteEdit has no separate provider setting. Route just this request
+		-- so editing never changes the active chat or its saved model.
+		local llm = require("avante.llm")
+		local stream = llm.stream
+		llm.stream = function(request)
+			if request.mode == "editing" and not request.provider then
+				request.provider = require("avante.providers").qwen_makora
+			end
+			return stream(request)
+		end
+
+		vim.api.nvim_create_autocmd("FileType", {
+			pattern = { "AvanteInput", "markdown.Avante" },
+			callback = function(event)
+				vim.keymap.set("n", "ga", "<cmd>AvanteModels<cr>", { buffer = event.buf, desc = "Select AI model" })
+				vim.keymap.set("n", "gh", "<Plug>(AvanteSelectHistory)", { buffer = event.buf, desc = "Chat history" })
+			end,
+		})
+	end,
 }
