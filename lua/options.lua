@@ -28,6 +28,7 @@ vim.o.wrap = false
 vim.o.splitbelow = true
 vim.o.splitright = true
 vim.o.scrolloff = 3
+vim.opt.maxcombine = 6
 
 vim.o.foldenable = true
 vim.o.foldcolumn = "0"
