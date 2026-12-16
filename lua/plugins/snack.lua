@@ -68,6 +68,7 @@ return {
 
 	keys = {
 		{ "<leader>c", function() Snacks.bufdelete() end, desc = "Close Buffer" },
+		{ "<leader>p", function() Snacks.picker.projects() end, desc = "Select Project" },
 		{ "<M-3>", function() Snacks.terminal.toggle() end, mode = { "n", "i", "t" }, desc = "Toggle Term" },
 		{
 			"<leader>e",
