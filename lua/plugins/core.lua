@@ -1,3 +1,5 @@
+local error_fg = { highlight = "DiagnosticError", attribute = "fg" }
+
 return {
 	{ "rebelot/kanagawa.nvim", lazy = false },
 	{
@@ -51,12 +53,21 @@ return {
 		version = "*",
 		dependencies = "nvim-tree/nvim-web-devicons",
 		lazy = true,
-		event = "BufNew",
+		event = { "BufNew", "BufEnter" },
 		opts = {
+			highlights = {
+				numbers = { fg = error_fg },
+				numbers_selected = { fg = error_fg },
+				numbers_visible = { fg = error_fg },
+			},
 			options = {
 				separator_style = "slant",
 				diagnostics = "nvim_lsp",
 				modified_icon = " ",
+				-- Use the number slot to color the marker independently of the filename.
+				numbers = function(buf)
+					return vim.b[buf.id].deleted_file_path == vim.api.nvim_buf_get_name(buf.id) and "!" or ""
+				end,
 			},
 		},
 		keys = {
