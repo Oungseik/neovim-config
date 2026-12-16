@@ -6,7 +6,6 @@ return {
 	main = "deleted_file",
 	lazy = false,
 	opts = {},
-	dependencies = { { "j-hui/fidget.nvim", optional = true } },
 	specs = {
 		{
 			"akinsho/bufferline.nvim",

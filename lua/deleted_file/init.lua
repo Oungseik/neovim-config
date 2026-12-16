@@ -9,9 +9,8 @@ end
 
 local function notify_deleted(path)
 	path = vim.fn.strtrans(vim.fn.fnamemodify(path, ":~:."))
-	local ok, fidget = pcall(require, "fidget")
-	if ok then
-		fidget.notify(path .. " was deleted from disk. Buffer kept open.", vim.log.levels.WARN)
+	if Snacks then
+		Snacks.notify.warn(path .. " was deleted from disk. Buffer kept open.")
 	else
 		-- Keep long paths on one command line so the message doesn't require Enter.
 		local format = "%." .. vim.v.echospace .. "S"
