@@ -84,7 +84,7 @@ nvim
 #### File Navigation
 - `<leader>e` - File explorer
 - `<leader>f` - Find files
-- `<leader>p` - Select a project
+- `<leader>p` - Select a project and open its directory tree in the current tab
 - `<leader>sb` - Search buffers
 - `<leader>sg` - Search Git status
 - `<leader>st` - Search text (grep)

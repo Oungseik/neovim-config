@@ -29,6 +29,7 @@ return {
 			win = { input = { keys = { ["<C-o>"] = { "<C-o>", { "pick_win", "jump" }, mode = { "n", "i" } } } } },
 			sources = {
 				projects = {
+					confirm = { "tcd", "picker_explorer" },
 					on_show = function(picker)
 						-- Hide Snacks' Git root marker in the project list.
 						vim.fn.matchadd("Conceal", [[^\s*\zs⋮]], 10, -1, { window = picker.list.win.win })
