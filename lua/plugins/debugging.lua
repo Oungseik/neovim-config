@@ -14,12 +14,19 @@ return {
 	{
 		"leoluz/nvim-dap-go",
 		ft = "go",
+		opts = {},
+	},
+	{
+		"mfussenegger/nvim-dap-python",
+		ft = "python",
+		config = function()
+			require("dap-python").setup("python3.14")
+		end,
 	},
 	{
 		"mfussenegger/nvim-dap",
 		dependencies = {
 			"nvim-neotest/nvim-nio",
-			"mfussenegger/nvim-dap-python",
 			{ "theHamsta/nvim-dap-virtual-text", opts = { virt_text_pos = "eol" } },
 		},
 
@@ -35,9 +42,6 @@ return {
 
 			dap.adapters = adapters
 			dap.configurations = configurations
-
-			require("dap-go").setup({})
-			require("dap-python").setup("python3.14")
 
 			dap.listeners.before.attach.dapui_config = ui.open
 			dap.listeners.before.launch.dapui_config = ui.open
