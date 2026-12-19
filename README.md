@@ -51,7 +51,6 @@ and does not restrict highlighting to those languages.
 │   ├── markdown.lua            # Wrapping and task checkboxes
 │   └── qf.lua                  # Quickfix and location lists
 ├── lua/
-│   ├── file_reference/         # Copies file and line references
 │   ├── config/                 # Neovim configuration
 │   │   ├── options.lua         # Editor settings
 │   │   ├── keymaps.lua         # Global keymaps
@@ -61,6 +60,10 @@ and does not restrict highlighting to those languages.
 │   │   ├── adapters.lua
 │   │   ├── configurations.lua
 │   │   └── layouts.lua
+│   ├── features/               # Custom Neovim features
+│   │   ├── arktype.lua         # ArkType highlighting
+│   │   ├── deleted_file.lua    # Keep buffers open for deleted files
+│   │   └── file_reference.lua  # Copy file and line references
 │   └── plugins/                # Plugin configurations
 │       ├── core.lua            # UI & essential plugins
 │       ├── lsp.lua             # Language servers

@@ -77,6 +77,7 @@ return {
 	{
 		dir = vim.fn.stdpath("config"),
 		name = "arktype",
+		main = "features.arktype",
 		lazy = false,
 		dependencies = { "saghen/blink.cmp" },
 		opts = {},

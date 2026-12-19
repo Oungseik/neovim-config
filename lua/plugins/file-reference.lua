@@ -5,7 +5,7 @@ return {
 		{
 			"<C-y>",
 			function()
-				require("file_reference").copy()
+				require("features.file_reference").copy()
 			end,
 			mode = { "n", "x" },
 			desc = "Copy file and line reference",
@@ -13,7 +13,7 @@ return {
 		{
 			"<leader>y",
 			function()
-				require("file_reference").copy()
+				require("features.file_reference").copy()
 			end,
 			mode = { "n", "x" },
 			desc = "Copy file and line reference",
