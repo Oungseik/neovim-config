@@ -13,12 +13,10 @@ return {
 	},
 	{
 		"leoluz/nvim-dap-go",
-		lazy = true,
 		ft = "go",
 	},
 	{
 		"mfussenegger/nvim-dap",
-		lazy = true,
 		dependencies = {
 			"nvim-neotest/nvim-nio",
 			"mfussenegger/nvim-dap-python",

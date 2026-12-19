@@ -3,7 +3,6 @@ local web_formatters = { "oxfmt", "biome", "prettier", stop_after_first = true }
 return {
 	{
 		"stevearc/conform.nvim",
-		lazy = true,
 		event = "InsertEnter",
 		opts = {
 			formatters = {

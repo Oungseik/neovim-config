@@ -1,6 +1,5 @@
 return {
 	"nvim-treesitter/nvim-treesitter",
-	name = "nvim-treesitter",
 	branch = "main",
 	lazy = false,
 	priority = 1000,

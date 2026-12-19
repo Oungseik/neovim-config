@@ -15,7 +15,6 @@ return {
 		"akinsho/bufferline.nvim",
 		version = "*",
 		dependencies = "nvim-tree/nvim-web-devicons",
-		lazy = true,
 		event = { "BufNew", "BufEnter" },
 		opts = {
 			highlights = {
@@ -46,7 +45,6 @@ return {
 	{
 		"nvim-lualine/lualine.nvim",
 		dependencies = { "nvim-tree/nvim-web-devicons" },
-		lazy = true,
 		event = "BufNew",
 		opts = {
 			options = {

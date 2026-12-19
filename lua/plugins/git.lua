@@ -1,7 +1,6 @@
 return {
 	{
 		"lewis6991/gitsigns.nvim",
-		lazy = true,
 		name = "gitsigns",
 		event = "BufEnter",
 		opts = {
@@ -44,7 +43,7 @@ return {
 		"akinsho/git-conflict.nvim",
 		version = "*",
 		event = "BufEnter",
-		config = true,
+		opts = {},
 		keys = {
 			{
 				"<leader>ga",

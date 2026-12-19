@@ -44,10 +44,10 @@ return {
 			"nvim-treesitter/nvim-treesitter",
 			"marilari88/neotest-vitest",
 			{ "fredrikaverpil/neotest-golang", version = "*" },
-			{ "thenbe/neotest-playwright" },
+			"thenbe/neotest-playwright",
 		},
-		config = function()
-			require("neotest").setup({
+		opts = function()
+			return {
 				adapters = {
 					require("rustaceanvim.neotest"),
 					require("neotest-golang")({ runner = "gotestsum" }),
@@ -61,7 +61,7 @@ return {
 						},
 					}),
 				},
-			})
+			}
 		end,
 		keys = {
 			{
