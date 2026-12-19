@@ -20,6 +20,7 @@ This configuration transforms Neovim into a full-featured IDE with:
 - Git
 - Make, a C/C++ compiler, Perl and Rust with Cargo to build Avante's native libraries
 - For Tree-sitter parsers: `tree-sitter` CLI 0.26.1+, `curl`, `tar`, and a C compiler on `PATH`
+- For JavaScript and TypeScript debugging: `js-debug` on `PATH` (provided by `vscode-js-debug` on Nix).
 - For Python debugging: `python3` on `PATH` with `debugpy` installed. Verify with `python3 -m debugpy --version`.
 - A [Nerd Font](https://www.nerdfonts.com/) for icons
 - For image viewing: a Kitty graphics protocol-compatible terminal such as Kitty or Ghostty; ImageMagick for formats other than PNG. Use `:checkhealth snacks` to diagnose rendering issues.
@@ -95,7 +96,7 @@ and does not restrict highlighting to those languages.
 | TypeScript/JavaScript | tsrs | biome/prettier | pwa-node | vitest |
 | Svelte | svelte | prettier/biome | pwa-node | - |
 | Python | ruff | ruff_format | debugpy | - |
-| PHP | intelephense | php_cs_fixer | custom | - |
+| PHP | intelephense | php_cs_fixer | - | - |
 
 ### 2. Key Mappings
 
