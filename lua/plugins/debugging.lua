@@ -41,9 +41,6 @@ return {
 			require("dap-go").setup({})
 			require("dap-python").setup("python3.14")
 
-			-- breakpoint config
-			-- dap.defaults.php.exception_breakpoints = { "Notice", "Warning", "Error", "Exception" }
-
 			dap.listeners.before.attach.dapui_config = ui.open
 			dap.listeners.before.launch.dapui_config = ui.open
 			dap.listeners.before.event_terminated.dapui_config = ui.close

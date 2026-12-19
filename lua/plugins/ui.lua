@@ -60,7 +60,6 @@ return {
 				lualine_b = {
 					{
 						function()
-							-- Check if 'conform' is available
 							local status, conform = pcall(require, "conform")
 							if not status then
 								return "Conform not installed"

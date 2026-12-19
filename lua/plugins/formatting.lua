@@ -61,7 +61,6 @@ return {
 				desc = "Format buffer",
 				silent = true,
 			},
-			-- { "<leader>lfj", ":%!jq . <cr>", desc = "Format json", silent = false, mode = "v" },
 		},
 	},
 }

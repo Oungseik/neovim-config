@@ -70,7 +70,6 @@ return {
 				desc = "+Tests",
 				silent = true,
 			},
-			-- { "<leader>ta", ":lua require('neotest').run.attach()<cr>", desc = "Attach Test", silent = true },
 			{
 				"<leader>td",
 				function()

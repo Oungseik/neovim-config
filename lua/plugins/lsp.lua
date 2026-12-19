@@ -80,10 +80,11 @@ return {
 							"polylang",
 						},
 						environment = {
+							-- Intelephense may miss WooCommerce and Composer stubs outside the workspace.
 							includePaths = {
 								"/home/oung/Desktop/lampp/htdocs/bookogsend-store/wp-content/plugins/woocommerce",
 								"/home/oung/.composer/vendor/php-stubs/",
-							}, -- this line forces the composer path for the stubs in case inteliphense don't find it...
+							},
 						},
 						files = {
 							maxSize = 5000000,
@@ -93,7 +94,6 @@ return {
 			}
 
 			vim.lsp.enable({
-				-- "hls",
 				"lua_ls",
 				"svelte",
 				"cssls",
@@ -101,7 +101,6 @@ return {
 				"oxlint",
 				"prismals",
 				"jsonls",
-				-- "nil_ls",
 				"nixd",
 				"gopls",
 				"tombi",
@@ -121,7 +120,7 @@ return {
 	{
 		"mrcjkb/rustaceanvim",
 		version = "9.2.2",
-		lazy = false, -- this plugin is already lazy
+		lazy = false, -- Rustaceanvim handles its own lazy loading.
 	},
 	{
 		"Bekaboo/dropbar.nvim",

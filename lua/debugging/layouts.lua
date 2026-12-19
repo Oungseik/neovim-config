@@ -5,10 +5,6 @@ return {
 				id = "scopes",
 				size = 0.4,
 			},
-			-- {
-			-- 	id = "breakpoints",
-			-- 	size = 0.25,
-			-- },
 			{
 				id = "stacks",
 				size = 0.4,

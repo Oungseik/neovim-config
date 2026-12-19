@@ -8,7 +8,6 @@ vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 
 vim.wo.number = true
 vim.o.cursorline = true
--- vim.o.signcolumn = "yes"
 vim.o.ignorecase = true
 vim.o.relativenumber = false
 vim.o.showmode = false
