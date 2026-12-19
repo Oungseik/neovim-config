@@ -34,6 +34,8 @@ vim.api.nvim_set_keymap("n", "<C-l>", "<C-w>l", {})
 
 vim.api.nvim_set_keymap("i", "<C-l>", "<End>", {})
 
+vim.keymap.set("t", "<esc><esc>", "<C-\\><C-n>")
+
 -- lsp
 vim.api.nvim_set_keymap("n", "<leader>l", "<Nop>", { noremap = true, silent = true, desc = "+LSP" })
 vim.keymap.set("n", "<leader>lq", function()

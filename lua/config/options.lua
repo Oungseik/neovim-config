@@ -1,3 +1,8 @@
+vim.g.mapleader = " "
+vim.g.maplocalleader = ";"
+
+vim.g.neovide_progress_bar_enabled = false
+
 vim.o.foldmethod = "indent"
 vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 
@@ -28,28 +33,8 @@ vim.o.foldlevelstart = 99
 vim.o.winborder = "rounded"
 
 vim.opt.clipboard = "unnamedplus"
-vim.cmd.colorscheme("kanagawa")
 
 vim.opt.undofile = true
 vim.opt.undodir = vim.fn.expand("~/.local/share/nvim/undo")
-
-vim.keymap.set("t", "<esc><esc>", "<C-\\><C-n>")
-
-vim.diagnostic.config({
-	virtual_text = false,
-	signs = {
-		text = {
-			[vim.diagnostic.severity.ERROR] = "",
-			[vim.diagnostic.severity.WARN] = "",
-			[vim.diagnostic.severity.HINT] = "󰌵",
-			[vim.diagnostic.severity.INFO] = "",
-		},
-	},
-})
-
-vim.fn.sign_define("DapBreakpoint", { text = "", texthl = "DapBreakpoint" })
-vim.fn.sign_define("DapBreakpointCondition", { text = "", texthl = "DapBreakpointCondition" })
-vim.fn.sign_define("DapBreakpointRejected", { text = "◆", texthl = "DapBreakpointRejected" })
-vim.fn.sign_define("DapStopped", { text = "", texthl = "DapStopped" })
 
 vim.o.autoread = true

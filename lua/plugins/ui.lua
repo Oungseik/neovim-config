@@ -1,7 +1,14 @@
 local error_fg = { highlight = "DiagnosticError", attribute = "fg" }
 
 return {
-	{ "rebelot/kanagawa.nvim", lazy = false },
+	{
+		"rebelot/kanagawa.nvim",
+		lazy = false,
+		priority = 1000,
+		config = function()
+			vim.cmd.colorscheme("kanagawa")
+		end,
+	},
 	{ "folke/which-key.nvim", event = "VeryLazy" },
 
 	{

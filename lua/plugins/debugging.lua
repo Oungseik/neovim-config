@@ -25,6 +25,13 @@ return {
 			{ "theHamsta/nvim-dap-virtual-text", opts = { virt_text_pos = "eol" } },
 		},
 
+		init = function()
+			vim.fn.sign_define("DapBreakpoint", { text = "", texthl = "DapBreakpoint" })
+			vim.fn.sign_define("DapBreakpointCondition", { text = "", texthl = "DapBreakpointCondition" })
+			vim.fn.sign_define("DapBreakpointRejected", { text = "◆", texthl = "DapBreakpointRejected" })
+			vim.fn.sign_define("DapStopped", { text = "", texthl = "DapStopped" })
+		end,
+
 		config = function()
 			local dap = require("dap")
 
