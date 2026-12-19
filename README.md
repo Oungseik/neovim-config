@@ -5,6 +5,7 @@ A modern, modular Neovim configuration built with Lua and [lazy.nvim](https://gi
 ## Overview
 
 This configuration transforms Neovim into a full-featured IDE with:
+
 - **Modern plugin manager** (lazy.nvim) with lazy loading for fast startup
 - **LSP support** for 15+ languages (Rust, Go, TypeScript, Python, etc.)
 - **Intelligent completion** with blink.cmp (Rust-based engine)
@@ -88,20 +89,21 @@ and does not restrict highlighting to those languages.
 
 ### 1. Language Support
 
-| Language | LSP | Formatting | Debugging | Testing |
-|----------|-----|------------|-----------|---------|
-| Lua | lua_ls | stylua | - | - |
-| Rust | rust-analyzer | rustfmt | rust-gdb | native |
-| Go | gopls | gofmt | delve | gotestsum |
-| TypeScript/JavaScript | tsrs | biome/prettier | pwa-node | vitest |
-| Svelte | svelte | prettier/biome | pwa-node | - |
-| Python | ruff | ruff_format | debugpy | - |
+| Language              | LSP           | Formatting     | Debugging | Testing   |
+| --------------------- | ------------- | -------------- | --------- | --------- |
+| Lua                   | lua_ls        | stylua         | -         | -         |
+| Rust                  | rust-analyzer | rustfmt        | rust-gdb  | native    |
+| Go                    | gopls         | gofmt          | delve     | gotestsum |
+| TypeScript/JavaScript | tsrs          | biome/prettier | pwa-node  | vitest    |
+| Svelte                | svelte        | prettier/biome | pwa-node  | -         |
+| Python                | ruff          | ruff_format    | debugpy   | -         |
 
 ### 2. Key Mappings
 
 **Leader key:** `<Space>`
 
 #### File Navigation
+
 - `<leader>e` - File explorer
 - `<leader>f` - Find files
 - `<leader>p` - Select a project and open its directory tree in the current tab
@@ -113,12 +115,14 @@ The file explorer opens as a float and closes when a file is selected or focus
 moves to another window, including when opening a directory from Neogit.
 
 #### Editing
+
 - `<C-y>` - Copy a file reference relative to the current working directory. Normal mode copies `path/to/file:10`. Visual mode copies the selected lines, e.g. `path/to/file:10-15`.
 - `<leader>/` - Toggle line comments in normal or visual mode (native Neovim)
 - `<leader>c` - Close buffer while preserving window layout (Snacks)
 - `<M-3>` - Toggle floating terminal in normal, insert, or terminal mode (Snacks)
 
 #### LSP
+
 - `<leader>lr` - Rename symbol
 - `<leader>la` - Code action
 - `<leader>lf` - Format document
@@ -127,6 +131,7 @@ moves to another window, including when opening a directory from Neogit.
 - `K` - Hover documentation
 
 #### Git
+
 - `<leader>gg` - Open Neogit
 - `<leader>gD` - Open CodeDiff with side-by-side changes and the file list on the left
 - `<leader>gd` - Close the current CodeDiff view (also `q`)
@@ -137,6 +142,7 @@ moves to another window, including when opening a directory from Neogit.
 - In ordinary conflict buffers: `co` accepts current, `ct` accepts incoming, `cb` accepts both
 
 #### Debugging
+
 - `<leader>db` - Toggle breakpoint
 - `<leader>dc` - Continue/start debugging
 - `<leader>di` - Step into
@@ -158,6 +164,7 @@ insert editor splits into UI-only tabs. Editor restoration happens only when
 closing the debugger panes.
 
 #### Testing
+
 - `<leader>tt` - Run test under cursor
 - `<leader>tf` - Run tests in file
 - `<leader>ts` - Toggle test summary
@@ -244,6 +251,7 @@ and Minuet's [retrieval recipes](https://github.com/milanglacier/minuet-ai.nvim/
 The FIM template must match the selected model.
 
 #### Markdown
+
 - `<M-x>` (Alt+x) - Add an unchecked checkbox to a list item, or toggle an existing
   task checkbox between `[ ]` and `[x]`.
   The buffer-local mapping loads only for Markdown via `after/ftplugin/markdown.lua`.
@@ -253,6 +261,7 @@ The FIM template must match the selected model.
 ### 3. Plugins
 
 **Core:**
+
 - [kanagawa](https://github.com/rebelot/kanagawa.nvim) - Color scheme
 - [snacks.nvim](https://github.com/folke/snacks.nvim) - Picker, explorer, dashboard
 - [bufferline.nvim](https://github.com/akinsho/bufferline.nvim) - Buffer tabs
@@ -260,6 +269,7 @@ The FIM template must match the selected model.
 - [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) - Syntax highlighting
 
 **Development:**
+
 - [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) - LSP configuration
 - [blink.cmp](https://github.com/Saghen/blink.cmp) - Autocompletion
 - [conform.nvim](https://github.com/stevearc/conform.nvim) - Code formatting
@@ -267,10 +277,12 @@ The FIM template must match the selected model.
 - [neotest](https://github.com/nvim-neotest/neotest) - Testing
 
 **Productivity:**
+
 - [Avante.nvim](https://github.com/avante-corp/avante.nvim) - AI chat and inline editing
 - [hurl.nvim](https://github.com/jellydn/hurl.nvim) - HTTP testing
 
 **Git:**
+
 - [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim) - Git signs
 - [neogit](https://github.com/NeogitOrg/neogit) - Git interface
 
