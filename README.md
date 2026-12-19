@@ -37,7 +37,7 @@ nvim
 ```
 
 On startup, `nvim-treesitter` installs missing parsers from the list in
-[`lua/plugins/core.lua`](lua/plugins/core.lua) in the background. Let installation
+[`lua/plugins/treesitter.lua`](lua/plugins/treesitter.lua) in the background. Let installation
 finish before quitting. The list uses parser names (e.g. `tsx` for `typescriptreact`)
 and does not restrict highlighting to those languages.
 
@@ -66,6 +66,7 @@ and does not restrict highlighting to those languages.
 │   │   └── file_reference.lua  # Copy file and line references
 │   └── plugins/                # Plugin configurations
 │       ├── core.lua            # UI & essential plugins
+│       ├── treesitter.lua      # Parser installation and highlighting
 │       ├── lsp.lua             # Language servers
 │       ├── completion.lua      # Autocompletion
 │       ├── debugging.lua       # DAP debugger
