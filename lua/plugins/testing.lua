@@ -40,7 +40,6 @@ return {
 		dependencies = {
 			"nvim-neotest/neotest-python",
 			"nvim-neotest/nvim-nio",
-			"antoinemadec/FixCursorHold.nvim",
 			"nvim-treesitter/nvim-treesitter",
 			"marilari88/neotest-vitest",
 			{ "fredrikaverpil/neotest-golang", version = "*" },
