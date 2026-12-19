@@ -1,73 +1,44 @@
-vim.api.nvim_set_keymap("n", "<leader>q", ":q<CR>", { noremap = true, silent = true, desc = "Quit" })
-vim.api.nvim_set_keymap(
-	"n",
-	"<leader>U",
-	":Lazy update<CR>",
-	{ noremap = true, silent = true, desc = "Update Plugins" }
-)
+local map = vim.keymap.set
+local recursive = { remap = true }
 
-vim.api.nvim_set_keymap("n", "<C-s>", ":w<cr>", {})
-vim.api.nvim_set_keymap("n", "<leader>w", ":w<CR>", { noremap = true, silent = true, desc = "Save" })
-
-vim.api.nvim_set_keymap(
-	"n",
-	"<leader>h",
-	":set invhlsearch<cr>",
-	{ noremap = true, silent = true, desc = "Toggle Hightlight" }
-)
+map("n", "<leader>q", ":q<CR>", { silent = true, desc = "Quit" })
+map("n", "<leader>U", ":Lazy update<CR>", { silent = true, desc = "Update Plugins" })
+map("n", "<C-s>", ":w<cr>", recursive)
+map("n", "<leader>w", ":w<CR>", { silent = true, desc = "Save" })
+map("n", "<leader>h", ":set invhlsearch<cr>", { silent = true, desc = "Toggle Hightlight" })
 
 -- swapping lines
-vim.api.nvim_set_keymap("n", "<M-j>", ":m .+1<cr>==", {})
-vim.api.nvim_set_keymap("n", "<M-k>", ":m .-2<cr>==", {})
-vim.api.nvim_set_keymap("v", "<M-j>", ":m '>+1<cr>gv=gv", {})
-vim.api.nvim_set_keymap("v", "<M-k>", ":m '<-2<cr>gv=gv", {})
+map("n", "<M-j>", ":m .+1<cr>==", recursive)
+map("n", "<M-k>", ":m .-2<cr>==", recursive)
+map("v", "<M-j>", ":m '>+1<cr>gv=gv", recursive)
+map("v", "<M-k>", ":m '<-2<cr>gv=gv", recursive)
 
 -- select and indent
-vim.api.nvim_set_keymap("v", ">", ">gv", {})
-vim.api.nvim_set_keymap("v", "<", "<gv", {})
+map("v", ">", ">gv", recursive)
+map("v", "<", "<gv", recursive)
 
 -- windows related keymaps
-vim.api.nvim_set_keymap("n", "<C-h>", "<C-w>h", {})
-vim.api.nvim_set_keymap("n", "<C-j>", "<C-w>j", {})
-vim.api.nvim_set_keymap("n", "<C-k>", "<C-w>k", {})
-vim.api.nvim_set_keymap("n", "<C-l>", "<C-w>l", {})
+map("n", "<C-h>", "<C-w>h", recursive)
+map("n", "<C-j>", "<C-w>j", recursive)
+map("n", "<C-k>", "<C-w>k", recursive)
+map("n", "<C-l>", "<C-w>l", recursive)
 
-vim.api.nvim_set_keymap("i", "<C-l>", "<End>", {})
-
-vim.keymap.set("t", "<esc><esc>", "<C-\\><C-n>")
+map("i", "<C-l>", "<End>", recursive)
+map("t", "<esc><esc>", "<C-\\><C-n>")
 
 -- lsp
-vim.api.nvim_set_keymap("n", "<leader>l", "<Nop>", { noremap = true, silent = true, desc = "+LSP" })
-vim.keymap.set("n", "<leader>lq", function()
+map("n", "<leader>l", "<Nop>", { silent = true, desc = "+LSP" })
+map("n", "<leader>lq", function()
 	vim.fn.setqflist({}, " ", { title = "Diagnostics", items = vim.diagnostic.toqflist(vim.diagnostic.get(0)) })
 	vim.cmd.cwindow()
 end, { silent = true, desc = "Buffer Diagnostics Quickfix" })
-vim.api.nvim_set_keymap(
-	"n",
-	"<leader>la",
-	":lua vim.lsp.buf.code_action()<cr>",
-	{ noremap = true, silent = true, desc = "Action" }
-)
-vim.api.nvim_set_keymap(
-	"n",
-	"<leader>lr",
-	":lua vim.lsp.buf.rename()<cr>",
-	{ noremap = true, silent = true, desc = "Rename" }
-)
-vim.api.nvim_set_keymap(
-	"n",
-	"gd",
-	":lua vim.lsp.buf.definition()<cr>",
-	{ noremap = true, silent = true, desc = "Go to Definition" }
-)
-
-vim.api.nvim_set_keymap(
-	"n",
-	"K",
-	"<cmd>lua vim.lsp.buf.hover({ border = 'rounded' })<cr>",
-	{ noremap = true, silent = true, desc = "Hover" }
-)
+map("n", "<leader>la", vim.lsp.buf.code_action, { silent = true, desc = "Action" })
+map("n", "<leader>lr", vim.lsp.buf.rename, { silent = true, desc = "Rename" })
+map("n", "gd", vim.lsp.buf.definition, { silent = true, desc = "Go to Definition" })
+map("n", "K", function()
+	vim.lsp.buf.hover({ border = "rounded" })
+end, { silent = true, desc = "Hover" })
 
 -- Use Neovim's native commenting with the existing shortcut.
-vim.keymap.set("n", "<leader>/", "gcc", { remap = true, silent = true, desc = "Toggle comment line" })
-vim.keymap.set("x", "<leader>/", "gc", { remap = true, silent = true, desc = "Toggle comment" })
+map("n", "<leader>/", "gcc", { remap = true, silent = true, desc = "Toggle comment line" })
+map("x", "<leader>/", "gc", { remap = true, silent = true, desc = "Toggle comment" })
