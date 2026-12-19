@@ -19,6 +19,7 @@ This configuration transforms Neovim into a full-featured IDE with:
 - Neovim 0.12+ (required by Avante)
 - Git
 - Make, a C/C++ compiler, Perl and Rust with Cargo to build Avante's native libraries
+- For Tree-sitter parsers: `tree-sitter` CLI 0.26.1+, `curl`, `tar`, and a C compiler on `PATH`
 - A [Nerd Font](https://www.nerdfonts.com/) for icons
 - For image viewing: a Kitty graphics protocol-compatible terminal such as Kitty or Ghostty; ImageMagick for formats other than PNG. Use `:checkhealth snacks` to diagnose rendering issues.
 
@@ -34,6 +35,11 @@ git clone <repo-url> ~/.config/nvim
 # Start Neovim - plugins will auto-install
 nvim
 ```
+
+On startup, `nvim-treesitter` installs missing parsers from the list in
+[`lua/plugins/core.lua`](lua/plugins/core.lua) in the background. Let installation
+finish before quitting. The list uses parser names (e.g. `tsx` for `typescriptreact`)
+and does not restrict highlighting to those languages.
 
 ## Structure
 
