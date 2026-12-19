@@ -1,6 +1,6 @@
-vim.o.wrap = true
-vim.o.linebreak = true
-vim.o.breakindent = true
+vim.opt_local.wrap = true
+vim.opt_local.linebreak = true
+vim.opt_local.breakindent = true
 
 vim.keymap.set("n", "<M-x>", function()
 	local parser = vim.treesitter.get_parser(0, "markdown")
@@ -35,4 +35,6 @@ vim.keymap.set("n", "<M-x>", function()
 	vim.api.nvim_buf_set_text(0, row, col, row, col, { checkbox })
 end, { buffer = true, desc = "Markdown Toggle Check" })
 
-vim.b.undo_ftplugin = (vim.b.undo_ftplugin or "") .. "\n silent! nunmap <buffer> <M-x>"
+vim.b.undo_ftplugin = (vim.b.undo_ftplugin or "")
+	.. "\nsetlocal wrap< linebreak< breakindent<"
+	.. "\nsilent! nunmap <buffer> <M-x>"
