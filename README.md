@@ -72,11 +72,12 @@ and does not restrict highlighting to those languages.
 │       ├── lsp.lua             # Language servers
 │       ├── completion.lua      # Autocompletion
 │       ├── debugging.lua       # DAP debugger
-│       ├── ai.lua              # AI assistant
+│       ├── avante.lua          # AI chat and editing
+│       ├── minuet.lua          # AI inline completion
 │       ├── git.lua             # Git integration
 │       ├── testing.lua         # Test runner
 │       ├── formatting.lua      # Code formatting
-│       ├── snack.lua           # Picker, explorer, dashboard
+│       ├── snacks.lua          # Picker, explorer, dashboard
 │       └── ...                 # More specialized plugins
 └── snippets/                   # Custom snippets
 ```
