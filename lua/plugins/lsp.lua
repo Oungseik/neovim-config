@@ -71,20 +71,6 @@ return {
 							"curl",
 							"zip",
 							"zlib",
-							"wordpress",
-							"woocommerce",
-							"acf-pro",
-							"wordpress-globals",
-							"wp-cli",
-							"genesis",
-							"polylang",
-						},
-						environment = {
-							-- Intelephense may miss WooCommerce and Composer stubs outside the workspace.
-							includePaths = {
-								"/home/oung/Desktop/lampp/htdocs/bookogsend-store/wp-content/plugins/woocommerce",
-								"/home/oung/.composer/vendor/php-stubs/",
-							},
 						},
 						files = {
 							maxSize = 5000000,

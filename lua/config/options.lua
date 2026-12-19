@@ -34,6 +34,5 @@ vim.o.winborder = "rounded"
 vim.opt.clipboard = "unnamedplus"
 
 vim.opt.undofile = true
-vim.opt.undodir = vim.fn.expand("~/.local/share/nvim/undo")
 
 vim.o.autoread = true
