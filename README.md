@@ -46,6 +46,10 @@ and does not restrict highlighting to those languages.
 ```
 ~/.config/nvim/
 ├── init.lua                    # Entry point
+├── after/ftplugin/             # Filetype-specific settings and shortcuts
+│   ├── json.lua                # Format with Conform
+│   ├── markdown.lua            # Wrapping and task checkboxes
+│   └── qf.lua                  # Quickfix and location lists
 ├── lua/
 │   ├── file_reference/         # Copies file and line references
 │   ├── config/                 # Neovim configuration
