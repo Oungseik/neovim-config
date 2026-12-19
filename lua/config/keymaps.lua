@@ -2,7 +2,6 @@ local map = vim.keymap.set
 
 map("n", "<leader>q", "<cmd>quit<cr>", { silent = true, desc = "Quit" })
 map("n", "<leader>U", "<cmd>Lazy update<cr>", { silent = true, desc = "Update plugins" })
-map("n", "<C-s>", "<cmd>write<cr>", { remap = true, desc = "Save file" })
 map("n", "<leader>w", "<cmd>write<cr>", { silent = true, desc = "Save file" })
 map("n", "<leader>h", "<cmd>set invhlsearch<cr>", { silent = true, desc = "Toggle search highlighting" })
 
@@ -14,12 +13,6 @@ map("v", "<M-k>", ":move '<-2<cr>gv=gv", { remap = true, desc = "Move selection 
 
 map("v", ">", ">gv", { remap = true, desc = "Indent selection" })
 map("v", "<", "<gv", { remap = true, desc = "Unindent selection" })
-
--- Windows
-map("n", "<C-h>", "<C-w>h", { remap = true, desc = "Focus window to the left" })
-map("n", "<C-j>", "<C-w>j", { remap = true, desc = "Focus window below" })
-map("n", "<C-k>", "<C-w>k", { remap = true, desc = "Focus window above" })
-map("n", "<C-l>", "<C-w>l", { remap = true, desc = "Focus window to the right" })
 
 map("i", "<C-l>", "<End>", { remap = true, desc = "Move to end of line" })
 map("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })

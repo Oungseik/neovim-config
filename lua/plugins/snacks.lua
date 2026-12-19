@@ -116,14 +116,6 @@ return {
 			mode = "n",
 		},
 		{
-			"<leader>bs",
-			function()
-				Snacks.picker.buffers()
-			end,
-			desc = "Find buffers",
-			mode = "n",
-		},
-		{
 			"<leader>sc",
 			function()
 				Snacks.picker.commands()
@@ -137,14 +129,6 @@ return {
 				Snacks.picker.diagnostics()
 			end,
 			desc = "Find diagnostics",
-			mode = "n",
-		},
-		{
-			"<leader>sf",
-			function()
-				Snacks.picker.files()
-			end,
-			desc = "Find files",
 			mode = "n",
 		},
 		{
