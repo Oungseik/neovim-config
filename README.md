@@ -59,7 +59,8 @@ and does not restrict highlighting to those languages.
 │   ├── debugging/              # Modular debugging config
 │   │   ├── adapters.lua
 │   │   ├── configurations.lua
-│   │   └── layouts.lua
+│   │   ├── layouts.lua         # Debugger pane sizes and positions
+│   │   └── ui.lua              # Open, close, toggle, and reset debugger panes
 │   ├── features/               # Custom Neovim features
 │   │   ├── arktype.lua         # ArkType highlighting
 │   │   ├── deleted_file.lua    # Keep buffers open for deleted files
