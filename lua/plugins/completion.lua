@@ -29,6 +29,7 @@ return {
 		},
 
 		completion = {
+			menu = { border = "none" },
 			documentation = { auto_show = false },
 			ghost_text = { enabled = false },
 		},
