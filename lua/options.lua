@@ -112,11 +112,13 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
--- Autocmd to clear quickfix list on window close/leave
-vim.api.nvim_create_autocmd({ "BufHidden", "BufDelete" }, {
-	pattern = "quickfix",
-	callback = function()
-		vim.fn.setqflist({}, "r")
+vim.api.nvim_create_autocmd("BufWinLeave", {
+	group = "quickfix",
+	desc = "Clear quickfix entries when the last quickfix window closes",
+	callback = function(event)
+		local qf_buf = vim.fn.getqflist({ qfbufnr = 0 }).qfbufnr
+		if event.buf == qf_buf then
+			vim.fn.setqflist({}, "r")
+		end
 	end,
-	desc = "Wipe quickfix list on close",
 })
