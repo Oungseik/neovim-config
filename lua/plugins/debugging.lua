@@ -20,7 +20,7 @@ return {
 		"mfussenegger/nvim-dap-python",
 		ft = "python",
 		config = function()
-			require("dap-python").setup("python3.14")
+			require("dap-python").setup()
 		end,
 	},
 	{
