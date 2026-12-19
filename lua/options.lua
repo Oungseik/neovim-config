@@ -84,17 +84,23 @@ vim.filetype.add({
 })
 
 local function qf_remove_at_cursor()
-	local currline = vim.fn.line(".")
-	local qf_list = vim.fn.getqflist()
+	local line = vim.fn.line(".")
+	local is_loclist = vim.fn.win_gettype() == "loclist"
+	local items = is_loclist and vim.fn.getloclist(0) or vim.fn.getqflist()
+	if not items[line] then
+		return
+	end
 
-	table.remove(qf_list, currline)
+	table.remove(items, line)
+	if is_loclist then
+		vim.fn.setloclist(0, items, "r")
+	else
+		vim.fn.setqflist(items, "r")
+	end
 
-	-- Replace quickfix list
-	vim.fn.setqflist(qf_list, "r")
-
-	-- Move cursor back to same (or nearest) line safely
-	local new_line = math.min(currline, #qf_list)
-	vim.cmd.normal({ args = { tostring(new_line) .. "G" }, bang = false })
+	if #items > 0 then
+		vim.api.nvim_win_set_cursor(0, { math.min(line, #items), 0 })
+	end
 end
 
 vim.api.nvim_create_augroup("quickfix", { clear = true })
