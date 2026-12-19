@@ -18,7 +18,7 @@ local function qf_remove_at_cursor()
 	end
 end
 
-vim.keymap.set("n", "x", qf_remove_at_cursor, { buffer = true, silent = true })
+vim.keymap.set("n", "x", qf_remove_at_cursor, { buffer = true, silent = true, desc = "Remove list entry" })
 vim.b.undo_ftplugin = (vim.b.undo_ftplugin or "") .. "\nsilent! nunmap <buffer> x"
 
 -- Location lists also use the qf filetype, but only the global list clears on close.

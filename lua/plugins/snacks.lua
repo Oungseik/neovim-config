@@ -68,9 +68,9 @@ return {
 	},
 
 	keys = {
-		{ "<leader>c", function() Snacks.bufdelete() end, desc = "Close Buffer" },
-		{ "<leader>p", function() Snacks.picker.projects() end, desc = "Select Project" },
-		{ "<M-3>", function() Snacks.terminal.toggle() end, mode = { "n", "i", "t" }, desc = "Toggle Term" },
+		{ "<leader>c", function() Snacks.bufdelete() end, desc = "Close buffer" },
+		{ "<leader>p", function() Snacks.picker.projects() end, desc = "Select project" },
+		{ "<M-3>", function() Snacks.terminal.toggle() end, mode = { "n", "i", "t" }, desc = "Toggle terminal" },
 		{
 			"<leader>e",
 			function()
@@ -81,7 +81,7 @@ return {
 					layout = { preset = "vertical", layout = { position = "float" } },
 				})
 			end,
-			desc = "Explorer",
+			desc = "Open file explorer",
 			mode = "n",
 		},
 		{
@@ -89,7 +89,7 @@ return {
 			function()
 				Snacks.picker.files()
 			end,
-			desc = "Search Files",
+			desc = "Find files",
 			mode = "n",
 		},
 		{
@@ -97,7 +97,7 @@ return {
 			function()
 				Snacks.dashboard()
 			end,
-			desc = "Dashboard",
+			desc = "Open dashboard",
 			mode = "n",
 		},
 
@@ -112,7 +112,7 @@ return {
 			function()
 				Snacks.picker.buffers()
 			end,
-			desc = "Search Buffers",
+			desc = "Find buffers",
 			mode = "n",
 		},
 		{
@@ -120,7 +120,7 @@ return {
 			function()
 				Snacks.picker.buffers()
 			end,
-			desc = "Buffers Search",
+			desc = "Find buffers",
 			mode = "n",
 		},
 		{
@@ -128,7 +128,7 @@ return {
 			function()
 				Snacks.picker.commands()
 			end,
-			desc = "Search Commands",
+			desc = "Find commands",
 			mode = "n",
 		},
 		{
@@ -136,7 +136,7 @@ return {
 			function()
 				Snacks.picker.diagnostics()
 			end,
-			desc = "Search Diagnostics",
+			desc = "Find diagnostics",
 			mode = "n",
 		},
 		{
@@ -144,7 +144,7 @@ return {
 			function()
 				Snacks.picker.files()
 			end,
-			desc = "Search Files",
+			desc = "Find files",
 			mode = "n",
 		},
 		{
@@ -152,7 +152,7 @@ return {
 			function()
 				Snacks.picker.recent()
 			end,
-			desc = "Search recent",
+			desc = "Find recent files",
 			mode = "n",
 		},
 		{
@@ -160,7 +160,7 @@ return {
 			function()
 				Snacks.picker.lsp_references()
 			end,
-			desc = "LSP References",
+			desc = "Find references",
 			mode = "n",
 		},
 		{
@@ -168,7 +168,7 @@ return {
 			function()
 				Snacks.picker.lsp_implementations()
 			end,
-			desc = "LSP Implementation",
+			desc = "Find implementations",
 			mode = "n",
 		},
 		{
@@ -176,7 +176,7 @@ return {
 			function()
 				Snacks.picker.git_status()
 			end,
-			desc = "Search Git Status",
+			desc = "Search Git status",
 			mode = "n",
 		},
 		{
@@ -192,7 +192,7 @@ return {
 			function()
 				Snacks.picker.qflist()
 			end,
-			desc = "Search quick fix list",
+			desc = "Search quickfix list",
 			mode = "n",
 		},
 	},

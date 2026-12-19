@@ -33,7 +33,7 @@ vim.keymap.set("n", "<M-x>", function()
 	local text = vim.treesitter.get_node_text(marker, 0)
 	local checkbox = text:match("%s$") and "[ ] " or " [ ] "
 	vim.api.nvim_buf_set_text(0, row, col, row, col, { checkbox })
-end, { buffer = true, desc = "Markdown Toggle Check" })
+end, { buffer = true, desc = "Toggle Markdown checkbox" })
 
 vim.b.undo_ftplugin = (vim.b.undo_ftplugin or "")
 	.. "\nsetlocal wrap< linebreak< breakindent<"

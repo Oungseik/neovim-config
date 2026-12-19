@@ -19,16 +19,16 @@ return {
 			"TmuxNavigatePrevious",
 			"TmuxNavigatorProcessList",
 		},
-		keys = { "<c-h>", "<c-j>", "<c-k>", "<c-l>" },
+		keys = { "<C-h>", "<C-j>", "<C-k>", "<C-l>" },
 	},
 
 	{
 		"aaronik/treewalker.nvim",
 		keys = {
-			{ "<M-n>", ":Treewalker Down<cr>", desc = "Next block", silent = true },
-			{ "<M-p>", ":Treewalker Up<cr>", desc = "Previous block", silent = true },
-			{ "<M-i>", ":Treewalker Right<cr>", desc = "Inner block", silent = true },
-			{ "<M-o>", ":Treewalker Left<cr>", desc = "Outer block", silent = true },
+			{ "<M-n>", "<cmd>Treewalker Down<cr>", desc = "Go to next block", silent = true },
+			{ "<M-p>", "<cmd>Treewalker Up<cr>", desc = "Go to previous block", silent = true },
+			{ "<M-i>", "<cmd>Treewalker Right<cr>", desc = "Go to inner block", silent = true },
+			{ "<M-o>", "<cmd>Treewalker Left<cr>", desc = "Go to outer block", silent = true },
 		},
 	},
 }

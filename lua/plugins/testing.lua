@@ -73,31 +73,25 @@ return {
 			-- { "<leader>ta", ":lua require('neotest').run.attach()<cr>", desc = "Attach Test", silent = true },
 			{
 				"<leader>td",
-				":lua require('neotest').run.run({strategy = 'dap'})<cr>",
-				desc = "Debug Test",
+				function()
+					require("neotest").run.run({ strategy = "dap" })
+				end,
+				desc = "Debug nearest test",
 				silent = true,
 			},
 			{
 				"<leader>tf",
-				":lua require('neotest').run.run(vim.fn.expand('%'))<cr>",
-				desc = "Run Test File",
+				function()
+					require("neotest").run.run(vim.fn.expand("%"))
+				end,
+				desc = "Run tests in file",
 				silent = true,
 			},
-			{ "<leader>to", ":Neotest output-panel<cr>", desc = "Output Panel", silent = true },
-			{
-				"<leader>tO",
-				":lua require('neotest').output_panel.clear()<cr>",
-				desc = "Clear Output Panel",
-				silent = true,
-			},
-			{ "<leader>tt", ":lua require('neotest').run.run()<cr>", desc = "Run Test", silent = true },
-			{ "<leader>tS", ":lua require('neotest').run.stop()<cr>", desc = "Stop", silent = true },
-			{
-				"<leader>ts",
-				":lua require('neotest').summary.toggle()<cr>",
-				desc = "Summary",
-				silent = true,
-			},
+			{ "<leader>to", "<cmd>Neotest output-panel<cr>", desc = "Toggle test output panel", silent = true },
+			{ "<leader>tO", "<cmd>Neotest output-panel clear<cr>", desc = "Clear test output panel", silent = true },
+			{ "<leader>tt", "<cmd>Neotest run<cr>", desc = "Run nearest test", silent = true },
+			{ "<leader>tS", "<cmd>Neotest stop<cr>", desc = "Stop test run", silent = true },
+			{ "<leader>ts", "<cmd>Neotest summary toggle<cr>", desc = "Toggle test summary", silent = true },
 		},
 	},
 }

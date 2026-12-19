@@ -82,7 +82,14 @@ return {
 			},
 		},
 		keys = {
-			{ "<leader>lf", ":lua require('conform').format()<cr>", desc = "Format", silent = true },
+			{
+				"<leader>lf",
+				function()
+					require("conform").format()
+				end,
+				desc = "Format buffer",
+				silent = true,
+			},
 			-- { "<leader>lfj", ":%!jq . <cr>", desc = "Format json", silent = false, mode = "v" },
 		},
 	},

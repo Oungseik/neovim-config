@@ -35,11 +35,11 @@ return {
 		},
 		keys = {
 			{ "<leader>b", "<Nop>", desc = "+Buffer" },
-			{ "<leader>ba", ":BufferLineCloseOthers<cr>", desc = "Close All Buffers", silent = true },
-			{ "<leader>bl", ":BufferLineCloseRight<cr>", desc = "Close Right Buffers", silent = true },
-			{ "<leader>bh", ":BufferLineCloseLeft<cr>", desc = "Close Left Buffers", silent = true },
-			{ "<S-h>", ":BufferLineCyclePrev<cr>", desc = "Prev Buffer", silent = true },
-			{ "<S-l>", ":BufferLineCycleNext<cr>", desc = "Next Buffer", silent = true },
+			{ "<leader>ba", "<cmd>BufferLineCloseOthers<cr>", desc = "Close other buffers", silent = true },
+			{ "<leader>bl", "<cmd>BufferLineCloseRight<cr>", desc = "Close buffers to the right", silent = true },
+			{ "<leader>bh", "<cmd>BufferLineCloseLeft<cr>", desc = "Close buffers to the left", silent = true },
+			{ "<S-h>", "<cmd>BufferLineCyclePrev<cr>", desc = "Go to previous buffer", silent = true },
+			{ "<S-l>", "<cmd>BufferLineCycleNext<cr>", desc = "Go to next buffer", silent = true },
 		},
 	},
 

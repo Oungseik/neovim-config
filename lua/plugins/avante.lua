@@ -12,7 +12,7 @@ return {
 		{ "ColinKennedy/mega.cmdparse", dependencies = { "ColinKennedy/mega.logging" } },
 	},
 	keys = {
-		{ "<leader>a", "<Nop>", desc = "AI", mode = { "n", "x" } },
+		{ "<leader>a", "<Nop>", desc = "+AI", mode = { "n", "x" } },
 		{ "<leader>am", "<cmd>AvanteSwitchProvider<cr>", desc = "Switch AI provider" },
 		{ "<leader>aM", "<cmd>AvanteModels<cr>", desc = "Select AI model" },
 		{ "<leader>as", "<Plug>(AvanteAsk)", desc = "Ask about selection", mode = "x" },
@@ -80,7 +80,7 @@ return {
 			pattern = { "AvanteInput", "markdown.Avante" },
 			callback = function(event)
 				vim.keymap.set("n", "ga", "<cmd>AvanteModels<cr>", { buffer = event.buf, desc = "Select AI model" })
-				vim.keymap.set("n", "gh", "<Plug>(AvanteSelectHistory)", { buffer = event.buf, desc = "Chat history" })
+				vim.keymap.set("n", "gh", "<Plug>(AvanteSelectHistory)", { buffer = event.buf, desc = "Select chat" })
 			end,
 		})
 	end,

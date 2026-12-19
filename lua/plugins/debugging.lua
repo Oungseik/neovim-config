@@ -53,64 +53,64 @@ return {
 		end,
 
 		keys = {
-			{ "<leader>d", "<Nop>", desc = "Debugger" },
+			{ "<leader>d", "<Nop>", desc = "+Debugger" },
 			{
 				"<leader>db",
 				function()
 					require("dap").toggle_breakpoint()
 				end,
-				desc = "Toggle Breakpoint",
+				desc = "Toggle breakpoint",
 			},
 			{
 				"<leader>dc",
 				function()
 					require("dap").continue()
 				end,
-				desc = "Continue",
+				desc = "Start or continue debugging",
 			},
 			{
 				"<leader>dt",
 				function()
 					require("dap").terminate()
 				end,
-				desc = "Terminate",
+				desc = "Terminate debug session",
 			},
 			{
 				"<leader>dB",
 				function()
 					require("dap").set_breakpoint(vim.fn.input("Breakpoint condition: "))
 				end,
-				desc = "Breakpoint Condition",
+				desc = "Set conditional breakpoint",
 			},
-			{ "<leader>du", ui.toggle, desc = "Toggle Debugger UI" },
-			{ "<leader>dR", ui.reset, desc = "Reset Debugger UI Layout" },
+			{ "<leader>du", ui.toggle, desc = "Toggle debugger UI" },
+			{ "<leader>dR", ui.reset, desc = "Reset debugger layout" },
 			{
 				"<leader>dl",
 				function()
 					require("dapui").float_element("scopes", { enter = true })
 				end,
-				desc = "Locals Float Window",
+				desc = "Show local variables",
 			},
 			{
 				"<leader>de",
 				function()
 					require("dapui").float_element("watches", { enter = true })
 				end,
-				desc = "Expressions Float Window",
+				desc = "Show watches",
 			},
 			{
 				"<leader>dL",
 				function()
 					require("dapui").float_element("breakpoints", { enter = true })
 				end,
-				desc = "Breakpoints Float Window",
+				desc = "Show breakpoints",
 			},
 			{
 				"<leader>ds",
 				function()
 					require("dapui").float_element("stacks", { enter = true })
 				end,
-				desc = "Stacks Float Window",
+				desc = "Show call stacks",
 			},
 		},
 	},
