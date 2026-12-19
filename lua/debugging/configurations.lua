@@ -1,5 +1,16 @@
-return {
+local function npm_dev_server(framework)
+	return {
+		name = framework .. ": debug server-side",
+		type = "pwa-node",
+		request = "launch",
+		skipFiles = { "<node_internals>/**" },
+		cwd = "${workspaceFolder}",
+		runtimeExecutable = "npm",
+		runtimeArgs = { "run-script", "dev" },
+	}
+end
 
+return {
 	rust = {
 		{
 			name = "Launch",
@@ -38,24 +49,8 @@ return {
 	},
 
 	typescript = {
-		{
-			name = "SvelteKit: debug server-side",
-			type = "pwa-node",
-			request = "launch",
-			skipFiles = { "<node_internals>/**" },
-			cwd = "${workspaceFolder}",
-			runtimeExecutable = "npm",
-			runtimeArgs = { "run-script", "dev" },
-		},
-		{
-			name = "Next.js: debug server-side",
-			type = "pwa-node",
-			request = "launch",
-			skipFiles = { "<node_internals>/**" },
-			cwd = "${workspaceFolder}",
-			runtimeExecutable = "npm",
-			runtimeArgs = { "run-script", "dev" },
-		},
+		npm_dev_server("SvelteKit"),
+		npm_dev_server("Next.js"),
 		{
 			type = "pwa-node",
 			request = "launch",
@@ -72,29 +67,8 @@ return {
 		},
 	},
 
-	typescriptreact = {
-		{
-			name = "Next.js: debug server-side",
-			type = "pwa-node",
-			request = "launch",
-			skipFiles = { "<node_internals>/**" },
-			cwd = "${workspaceFolder}",
-			runtimeExecutable = "npm",
-			runtimeArgs = { "run-script", "dev" },
-		},
-	},
-
-	svelte = {
-		{
-			name = "SvelteKit: debug server-side",
-			type = "pwa-node",
-			request = "launch",
-			skipFiles = { "<node_internals>/**" },
-			cwd = "${workspaceFolder}",
-			runtimeExecutable = "npm",
-			runtimeArgs = { "run-script", "dev" },
-		},
-	},
+	typescriptreact = { npm_dev_server("Next.js") },
+	svelte = { npm_dev_server("SvelteKit") },
 
 	python = {
 		{
