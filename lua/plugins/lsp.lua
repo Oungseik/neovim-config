@@ -125,11 +125,16 @@ return {
 	},
 	{
 		"Bekaboo/dropbar.nvim",
-		lazy = true,
 		event = "BufNew",
-		config = function()
-			local dropbar_api = require("dropbar.api")
-			vim.keymap.set("n", "<Leader>lp", dropbar_api.pick, { desc = "Pick symbols in winbar" })
-		end,
+		opts = {},
+		keys = {
+			{
+				"<leader>lp",
+				function()
+					require("dropbar.api").pick()
+				end,
+				desc = "Pick symbols in winbar",
+			},
+		},
 	},
 }
