@@ -51,6 +51,7 @@ and does not restrict highlighting to those languages.
 │   ├── config/                 # Neovim configuration
 │   │   ├── options.lua         # Editor settings
 │   │   ├── keymaps.lua         # Global keymaps
+│   │   ├── autocmds.lua        # Editor events and filetype detection
 │   │   └── lazy.lua            # Plugin manager setup
 │   ├── debugging/              # Modular debugging config
 │   │   ├── adapters.lua
