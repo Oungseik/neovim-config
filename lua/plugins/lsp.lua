@@ -58,27 +58,6 @@ return {
 				},
 			})
 
-			vim.lsp.config.intelephense = {
-				settings = {
-					intelephense = {
-						stubs = {
-							"*",
-							"php",
-							"bcmath",
-							"bz2",
-							"calendar",
-							"Core",
-							"curl",
-							"zip",
-							"zlib",
-						},
-						files = {
-							maxSize = 5000000,
-						},
-					},
-				},
-			}
-
 			vim.lsp.enable({
 				"lua_ls",
 				"svelte",
@@ -94,7 +73,6 @@ return {
 				"ty",
 				"markdown_oxide",
 				"yamlls",
-				"intelephense",
 			})
 		end,
 	},

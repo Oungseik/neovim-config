@@ -48,7 +48,6 @@ return {
 				prisma = { "prisma", lsp_format = "fallback" },
 				scheme = { "scheme" },
 				sql = { "sqruff" },
-				php = { "php_cs_fixer" },
 				haskell = { "fourmolu", lsp_format = "fallback" },
 			},
 		},

@@ -6,7 +6,7 @@ A modern, modular Neovim configuration built with Lua and [lazy.nvim](https://gi
 
 This configuration transforms Neovim into a full-featured IDE with:
 - **Modern plugin manager** (lazy.nvim) with lazy loading for fast startup
-- **LSP support** for 15+ languages (Rust, Go, TypeScript, Python, PHP, etc.)
+- **LSP support** for 15+ languages (Rust, Go, TypeScript, Python, etc.)
 - **Intelligent completion** with blink.cmp (Rust-based engine)
 - **Powerful debugging** with nvim-dap and custom adapters
 - **AI assistance** with Avante and OpenRouter
@@ -96,7 +96,6 @@ and does not restrict highlighting to those languages.
 | TypeScript/JavaScript | tsrs | biome/prettier | pwa-node | vitest |
 | Svelte | svelte | prettier/biome | pwa-node | - |
 | Python | ruff | ruff_format | debugpy | - |
-| PHP | intelephense | php_cs_fixer | - | - |
 
 ### 2. Key Mappings
 
