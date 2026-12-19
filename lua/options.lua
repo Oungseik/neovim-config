@@ -71,16 +71,7 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 vim.filetype.add({
-	extension = {
-		mdx = "markdown",
-		env = "sh",
-	},
-	filename = {
-		[".env"] = "sh",
-	},
-	pattern = {
-		[".env"] = "sh",
-	},
+	extension = { mdx = "markdown" },
 })
 
 local function qf_remove_at_cursor()
