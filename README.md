@@ -65,7 +65,8 @@ and does not restrict highlighting to those languages.
 │   │   ├── deleted_file.lua    # Keep buffers open for deleted files
 │   │   └── file_reference.lua  # Copy file and line references
 │   └── plugins/                # Plugin configurations
-│       ├── core.lua            # UI & essential plugins
+│       ├── ui.lua              # Theme, key hints, bufferline, and statusline
+│       ├── editor.lua          # Markdown rendering and navigation
 │       ├── treesitter.lua      # Parser installation and highlighting
 │       ├── lsp.lua             # Language servers
 │       ├── completion.lua      # Autocompletion
