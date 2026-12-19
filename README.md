@@ -48,9 +48,10 @@ and does not restrict highlighting to those languages.
 ├── init.lua                    # Entry point
 ├── lua/
 │   ├── file_reference/         # Copies file and line references
-│   ├── options.lua             # Vim settings
-│   ├── keymaps.lua             # Global keymaps
-│   ├── config/lazy.lua         # Plugin manager setup
+│   ├── config/                 # Neovim configuration
+│   │   ├── options.lua         # Editor settings
+│   │   ├── keymaps.lua         # Global keymaps
+│   │   └── lazy.lua            # Plugin manager setup
 │   ├── debugging/              # Modular debugging config
 │   │   ├── adapters.lua
 │   │   ├── configurations.lua

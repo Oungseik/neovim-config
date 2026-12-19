@@ -1,4 +1,4 @@
 require("config.lazy")
-require("keymaps")
-require("options")
+require("config.keymaps")
+require("config.options")
 require("deleted_file")
