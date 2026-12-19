@@ -8,7 +8,6 @@ return {
 	ft = "hurl",
 	opts = {
 		env_file = { ".env", "hurl.env" },
-		debug = true,
 	},
 	keys = {
 		{ "<leader>r", "<Nop>", desc = "+Request" },

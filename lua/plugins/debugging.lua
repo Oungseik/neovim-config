@@ -33,8 +33,6 @@ return {
 		config = function()
 			local dap = require("dap")
 
-			dap.set_log_level("TRACE")
-
 			dap.adapters = adapters
 			dap.configurations = configurations
 
