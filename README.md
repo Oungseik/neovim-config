@@ -21,7 +21,7 @@ This configuration transforms Neovim into a full-featured IDE with:
 - Git
 - Make, a C/C++ compiler, Perl and Rust with Cargo to build Avante's native libraries
 - For Tree-sitter parsers: `tree-sitter` CLI 0.26.1+, `curl`, `tar`, and a C compiler on `PATH`
-- For JavaScript and TypeScript debugging: `js-debug` on `PATH` (provided by `vscode-js-debug` on Nix).
+- For JavaScript and TypeScript debugging: `node` and `js-debug` on `PATH` (`vscode-js-debug` provides `js-debug` on Nix).
 - For Python debugging: `python3` on `PATH` with `debugpy` installed. Verify with `python3 -m debugpy --version`.
 - A [Nerd Font](https://www.nerdfonts.com/) for icons
 - For image viewing: a Kitty graphics protocol-compatible terminal such as Kitty or Ghostty; ImageMagick for formats other than PNG. Use `:checkhealth snacks` to diagnose rendering issues.
@@ -142,6 +142,12 @@ moves to another window, including when opening a directory from Neogit.
 - In ordinary conflict buffers: `co` accepts current, `ct` accepts incoming, `cb` accepts both
 
 #### Debugging
+
+To debug a standalone `.ts` file, set a breakpoint with `<leader>db`, press
+`<leader>dc`, and choose **Launch file**. This runs the file directly with
+Node.js (tested on Node 26). Use explicit `.ts` extensions for local imports.
+Node strips types without compiling the file, so this profile doesn't support
+syntax that needs compilation, such as enums or JSX.
 
 - `<leader>db` - Toggle breakpoint
 - `<leader>dc` - Continue/start debugging

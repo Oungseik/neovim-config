@@ -1,3 +1,14 @@
+local function node_file()
+	return {
+		name = "Launch file",
+		type = "pwa-node",
+		request = "launch",
+		runtimeExecutable = "node",
+		program = "${file}",
+		cwd = "${workspaceFolder}",
+	}
+end
+
 local function npm_dev_server(framework)
 	return {
 		name = framework .. ": debug server-side",
@@ -38,33 +49,12 @@ return {
 		},
 	},
 
-	javascript = {
-		{
-			type = "pwa-node",
-			request = "launch",
-			name = "Launch file",
-			program = "${file}",
-			cwd = "${workspaceFolder}",
-		},
-	},
+	javascript = { node_file() },
 
 	typescript = {
 		npm_dev_server("SvelteKit"),
 		npm_dev_server("Next.js"),
-		{
-			type = "pwa-node",
-			request = "launch",
-			name = "Launch file",
-			runtimeExecutable = "deno",
-			runtimeArgs = {
-				"run",
-				"--inspect-wait",
-				"--allow-all",
-			},
-			program = "${file}",
-			cwd = "${workspaceFolder}",
-			attachSimplePort = 9229,
-		},
+		node_file(),
 	},
 
 	typescriptreact = { npm_dev_server("Next.js") },
