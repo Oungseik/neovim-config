@@ -26,17 +26,31 @@ return {
 		},
 	},
 	{
-		"esmuellert/codediff.nvim",
-		version = "^4",
-		cmd = "CodeDiff",
+		"CoreyKaylor/diffbandit.nvim",
+		cmd = { "DiffBandit", "DiffBanditLaunch" },
 		opts = {
-			explorer = { width = 32, view_mode = "list" },
-			keymaps = {
-				conflict = { accept_both = { "<leader>cb", "<leader>ca" } },
+			-- DiffBandit still calls its deprecated commands from the built-in hunk mappings.
+			deprecation_warnings = false,
+			-- Keep Space available for leader shortcuts in the diff and panel.
+			actions = { keys = { toggle_stage = "-" } },
+			git = {
+				panel = {
+					width = 32,
+					keys = { toggle_stage = "-", toggle_amend = "-" },
+				},
 			},
 		},
 		keys = {
-			{ "<leader>gd", "<cmd>CodeDiff<cr>", desc = "Open CodeDiff" },
+			{
+				"<leader>gd",
+				function()
+					local session, err = require("diffbandit").git_panel()
+					if not session then
+						vim.notify(err, vim.log.levels.INFO, { title = "DiffBandit" })
+					end
+				end,
+				desc = "Open DiffBandit",
+			},
 		},
 	},
 	{
@@ -65,9 +79,9 @@ return {
 		"NeogitOrg/neogit",
 		dependencies = {
 			"nvim-lua/plenary.nvim",
-			"esmuellert/codediff.nvim",
+			"CoreyKaylor/diffbandit.nvim",
 		},
-		opts = { diff_viewer = "codediff" },
+		opts = { diff_viewer = "diffbandit" },
 		keys = {
 			{ "<leader>gg", "<cmd>Neogit<cr>", desc = "Open Neogit", silent = true },
 		},

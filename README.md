@@ -11,7 +11,7 @@ This configuration transforms Neovim into a full-featured IDE with:
 - **Intelligent completion** with blink.cmp (Rust-based engine)
 - **Powerful debugging** with nvim-dap and custom adapters
 - **AI assistance** with Avante and OpenRouter
-- **Git workflow** integration (Gitsigns, Neogit, CodeDiff)
+- **Git workflow** integration (Gitsigns, Neogit, DiffBandit)
 - **File navigation** with snacks.nvim picker
 - **Image viewing** with snacks.nvim for directly opened PNG, JPG, WebP, and other supported formats
 
@@ -133,13 +133,17 @@ moves to another window, including when opening a directory from Neogit.
 #### Git
 
 - `<leader>gg` - Open Neogit
-- `<leader>gD` - Open CodeDiff with side-by-side changes and the file list on the left
-- `<leader>gd` - Close the current CodeDiff view (also `q`)
-- `<leader>gI` - Open single-pane unified diff of unstaged changes; `:q` closes it
-- In CodeDiff, `<leader>b` toggles the file list and `g<C-x>` switches between side-by-side and inline diffs
-- In CodeDiff conflicts, `<leader>co` accepts current, `<leader>ct` accepts incoming,
-  `<leader>ca` accepts both. Use `[x` / `]x` to jump between conflicts. Save with `<leader>w`.
+- `<leader>gd` - Open [DiffBandit](https://github.com/CoreyKaylor/diffbandit.nvim) with the file list and side-by-side changes
+- `:DiffBandit current` - Diff the current file; `:DiffBandit git --staged` shows staged changes only
+- From the file list, press `<CR>` to focus the diff. Use `[f` / `]f` for files and `[c` / `]c` for hunks.
+  `gzp` toggles the panel, `g?` shows shortcuts, and `q` closes the view.
+- `-` stages or unstages a hunk in the diff or a file in the list. In the commit message window, `-` toggles amend mode.
+- `:DiffBandit merge` - Resolve the current file's conflicts. `>>` takes local, `<<` takes incoming, and `gb` takes both.
+  Use `:w` in the result pane to save and stage the resolution.
 - In ordinary conflict buffers: `co` accepts current, `ct` accepts incoming, `cb` accepts both
+
+Neogit's diff popup doesn't show stashes with DiffBandit. Use `:DiffBandit stashes` and press `<CR>` to review one.
+Neogit's stage action won't open the conflict resolver. Press `<leader>gd` and select the conflicted file instead.
 
 #### Debugging
 
