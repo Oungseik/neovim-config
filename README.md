@@ -44,6 +44,10 @@ On startup, `nvim-treesitter` installs missing parsers from the list in
 finish before quitting. The list uses parser names (e.g. `tsx` for `typescriptreact`)
 and does not restrict highlighting to those languages.
 
+When lazy.nvim updates `nvim-treesitter`, it runs `:TSUpdate` to keep the installed
+parsers in sync with the plugin's queries. Restart Neovim after the update finishes
+to load the new parsers.
+
 ## Structure
 
 ```

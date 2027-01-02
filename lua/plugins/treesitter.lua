@@ -1,6 +1,7 @@
 return {
 	"nvim-treesitter/nvim-treesitter",
 	branch = "main",
+	build = ":TSUpdate",
 	lazy = false,
 	priority = 1000,
 	config = function()
